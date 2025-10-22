@@ -1,5 +1,9 @@
 # 0.3.0
 
+## 0.3.0
+
+* fix container bind and get with Protocol
+
 ## 0.3.0-dev1
 
 * add some test case

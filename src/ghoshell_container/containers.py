@@ -121,7 +121,7 @@ class Container(IoCContainer):
             return None
         decorator = provide(contract, singleton=singleton, lineinfo=lineinfo, kwargs=kwargs)
 
-        if isinstance(binding, contract):
+        if is_protocol(contract) or isinstance(binding, contract):
             self.set(contract, binding)
             return None
 
@@ -330,7 +330,7 @@ class Container(IoCContainer):
         self._check_destroyed()
         instance = self.get(contract)
         if instance is not None:
-            if not isinstance(instance, contract):
+            if not is_protocol(contract) and not isinstance(instance, contract):
                 raise TypeError(f"bound implements is not type of {contract}")
             return instance
         return None

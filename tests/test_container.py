@@ -295,3 +295,17 @@ def test_bootstrap_after_bootstrapped():
     assert foo.foo == 2
     container.shutdown()
     assert foo.foo == 3
+
+
+def test_container_force_fetch_protocol():
+    from typing import Protocol
+
+    class Foo(Protocol):
+        foo: int
+
+    class Bar:
+        foo: int = 123
+
+    container = Container()
+    container.bind(Foo, Bar())
+    assert container.force_fetch(Foo).foo == 123
