@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import inspect
 from typing import Type, Callable, Optional
+from typing_extensions import is_protocol
 from functools import wraps
 from ghoshell_container.abcd import INSTANCE, FactoryFunc, Provider, IoCContainer, BINDING
 from contextvars import ContextVar
@@ -104,6 +105,26 @@ class ClassProvider(Provider):
         return con.make(self._bound, **self._kwargs)
 
 
+class InstanceProvider(Provider):
+
+    def __init__(
+            self,
+            contract: Type[INSTANCE],
+            instance: INSTANCE,
+    ):
+        self._contract = contract
+        self._instance = instance
+
+    def contract(self) -> Type[INSTANCE]:
+        return self._contract
+
+    def singleton(self) -> bool:
+        return True
+
+    def factory(self, con: IoCContainer) -> INSTANCE:
+        return self._instance
+
+
 def provide(
         contract: Type[INSTANCE],
         singleton: bool = True,
@@ -125,6 +146,8 @@ def provide(
                 provider = ClassProvider(contract, binding, singleton, kwargs)
             else:
                 raise TypeError(f"factory must be a subclass of {contract}, {binding} given")
+        elif is_protocol(contract) or isinstance(binding, contract):
+            provider = InstanceProvider(contract, binding)
         else:
             provider = FactoryProvider(contract, binding, singleton, kwargs)
         provider.registered_at = lineinfo

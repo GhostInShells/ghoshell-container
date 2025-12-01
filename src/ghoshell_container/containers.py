@@ -119,13 +119,14 @@ class Container(IoCContainer):
             binding.registered_at = lineinfo
             self.register(binding)
             return None
-        decorator = provide(contract, singleton=singleton, lineinfo=lineinfo, kwargs=kwargs)
 
         if is_protocol(contract) or isinstance(binding, contract):
             self.set(contract, binding)
             return None
 
-        elif binding is not None:
+        decorator = provide(contract, singleton=singleton, lineinfo=lineinfo, kwargs=kwargs)
+
+        if binding is not None:
             provider = decorator(binding)
             self.register(provider)
             return None

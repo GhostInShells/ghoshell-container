@@ -309,3 +309,15 @@ def test_container_force_fetch_protocol():
     container = Container()
     container.bind(Foo, Bar())
     assert container.force_fetch(Foo).foo == 123
+
+
+def test_container_provide_with_instance():
+    class Foo:
+        def __init__(self, foo: int):
+            self.foo = foo
+
+    container = Container()
+    provider = provide(Foo)(Foo(123))
+    container.register(provider)
+    value = container.force_fetch(Foo)
+    assert value.foo == 123

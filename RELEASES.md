@@ -4,6 +4,10 @@
 
 * fix container bind and get with Protocol
 
+## 0.3.0-dev2
+
+* `utils.provide` allow to pass instance as `binding`
+
 ## 0.3.0-dev1
 
 * add some test case
