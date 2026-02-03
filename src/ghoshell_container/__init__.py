@@ -1,5 +1,6 @@
 from ghoshell_container.abcd import (
     IoCContainer,
+    Contracts,
     INSTANCE, BINDING, ABSTRACT,
     FactoryFunc, BootstrapFunc, ShutdownFunc,
     Bootstrapper,
