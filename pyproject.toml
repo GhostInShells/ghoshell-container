@@ -1,6 +1,6 @@
 [project]
 name = "ghoshell-container"
-version = "0.3.0-dev2"
+version = "0.3.1"
 description = "the ioc container useful for Interface oriented programming"
 authors = [
     { name = "thirdgerb", email = "thirdgerb@gmail.com" }
@@ -9,7 +9,7 @@ license = { text = "MIT" }
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "typing-extensions>=4.12.0",
+    "typing-extensions>=4.12.0"
 ]
 
 [tool.setuptools]

@@ -1,5 +1,9 @@
 # 0.3.0
 
+## 0.3.1
+
+add `Contracts` to package root
+
 ## 0.3.0
 
 * fix container bind and get with Protocol

@@ -31,3 +31,8 @@ About IoC: [Inverse of Control](https://en.wikipedia.org/wiki/Inversion_of_contr
 * `DeclaredContainer`: auto bindings by property
 
 see them in [examples](tests/examples)
+
+
+# Todo list
+
+* check dependencies versions
